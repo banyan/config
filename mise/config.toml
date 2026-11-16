@@ -1,5 +1,5 @@
 [tools]
-node = "24.22.1"
+node = "26.13.1"
 gemini = "latest"
 deno = "2.9.8"
 neovim = "latest"

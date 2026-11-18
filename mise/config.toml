@@ -14,6 +14,7 @@ uv = "0.13.4"
 "npm:@playwright/cli" = "latest"
 
 "pipx:beko-translate" = "latest"
+"pypi:yt-dlp" = { version = "latest", extras = ["default", "curl-cffi"] }
 "npm:chrome-devtools-mcp" = "latest"
 colima = "latest"
 lima = "latest"

@@ -264,6 +264,12 @@ _llm_pick() {
   shift 3
   local -a items=("$@")
   [[ -r $sdir/$kind ]] && cur=$(<$sdir/$kind)
+  if [[ $launcher == codex && $kind == model ]]; then
+    case $cur in
+      gpt-6-astra) cur=gpt-6.2-astra ;;
+      gpt-5.6-sol|gpt-6-sol|gpt-6.1-sol) cur=gpt-6.2-sol ;;
+    esac
+  fi
   [[ -n $cur ]] && pos=${items[(i)$cur]}
   (( pos > $#items )) && pos=1
   choice=$(printf '%s\n' "${items[@]}" |
@@ -369,7 +375,7 @@ codex() {
   name=${choice%%$'\t'*}
   case $name in kohei|gas) ;; *) return 1 ;; esac
   profile=$HOME/.codex-profiles/$name
-  model=$(_llm_pick codex codex model gpt-6-astra gpt-5.6-sol gpt-5.6-terra gpt-5.6-luna) || return
+  model=$(_llm_pick codex codex model gpt-6.2-astra gpt-6.2-sol gpt-5.6-terra gpt-5.6-luna) || return
   case $model in
     gpt-5.6-luna) effort=$(_llm_pick codex codex effort low medium high xhigh max) || return ;;
     *) effort=$(_llm_pick codex codex effort low medium high xhigh max ultra) || return ;;

@@ -69,3 +69,6 @@ rex.bind("ctrl+t>]", "pane.paste")
 
 rex.bind("ctrl+t>shift+;", "client.palette.toggle")
 rex.bind("ctrl+t>shift+/", "client.key_hints.show")
+
+-- Rex sends ctrl+i as CSI 105;5u, which zsh prints as "05;5u"; make it Tab again
+rex.bind("ctrl+i", "pane.send_key", { key = "tab" })

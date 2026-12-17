@@ -100,7 +100,6 @@ rex.bind("ctrl+i", "pane.send_key", { key = "tab" })
 -- session. A pane counts until this key has shown it once or it is the pane
 -- already in front, so pressing again goes to the next one, and with none
 -- left the key does nothing.
--- Not cmd+shift+' as in yomux: yomux holds that key system-wide while it runs.
 local shown = {} -- block ID -> updated_at of the status report already shown
 
 -- a waiting agent comes before a finished one; otherwise the newer report
@@ -166,4 +165,7 @@ rex.action{
     })
   end,
 }
+-- cmd+j, not yomux's cmd+shift+': while yomux runs it holds that key in every
+-- app, so it never reaches Rex. Once yomux is stopped, this line can bind
+-- cmd+shift+' instead.
 rex.bind("cmd+j", "next_attention")

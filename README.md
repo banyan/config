@@ -23,7 +23,7 @@ mise run setup
 | `mise run install:nvim` | Install neovim and symlink `~/.config/nvim` |
 | `mise run install:ghostty` | Symlink `~/.config/ghostty` |
 | `mise run install:rex` | Symlink `~/.config/rex/init.lua`, reload it and install Rex's agent skill |
-| `mise run install:rex-settings` | Apply Rex.app's font settings (not part of `setup`: needs Rex.app open with Settings > General > Remote Control on, and `jq`) |
+| `mise run install:rex-settings` | Apply Rex.app's font and cursor settings (not part of `setup`: needs Rex.app open with Settings > General > Remote Control on, and `jq`) |
 | `mise run install:deno` | Install deno (still needed by `bin/aicommit`, `bin/claude-quota`) |
 | `mise run install:tools` | Install `git modified_files` (cargo) and `gh contrib` (gh extension) |
 | `mise run install:bin` | Symlink `bin/` commands into `~/bin` |

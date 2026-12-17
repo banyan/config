@@ -35,3 +35,4 @@ brew "gnupg"                  # GPG encryption
 
 cask "1password-cli"          # 1Password CLI (op)
 cask "ghostty"                # Terminal emulator
+cask "rex-app"                # Terminal + multiplexer (Rex)

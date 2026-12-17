@@ -86,6 +86,25 @@ fi
 rex skill setup
 '''
 
+[tasks."install:rex-settings"]
+description = "Apply Rex.app settings that init.lua can't hold (font, matching ghostty/config)"
+run = '''
+#!/bin/bash
+set -e
+
+# These live in Rex.app's preferences, so Rex.app must be open with
+# Settings > General > Remote Control on.
+client=$(rex client ls --json | jq -r '[.clients[] | select(.info.kind == "app")][0].client_id // empty')
+if [[ -z "$client" ]]; then
+  echo "Rex.app is not connected. Open Rex.app and run this again." >&2
+  exit 1
+fi
+
+rex -C "$client" do client.setting.terminal.typography.font value="Moralerspace Neon NF"
+rex -C "$client" do client.setting.terminal.typography.size value=18
+rex -C "$client" do client.setting.terminal.advanced_fonts.ligatures value=false
+'''
+
 [tasks."install:nvim"]
 description = "Install neovim via mise and create ~/.config/nvim symlink"
 run = '''

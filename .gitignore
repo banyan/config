@@ -18,3 +18,5 @@ tags
 .zsh.d/local.zshenv
 .vim/bundle/*
 .vimperator/info/default/*
+
+**/.claude/settings.local.json

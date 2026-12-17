@@ -165,7 +165,6 @@ rex.action{
     })
   end,
 }
--- cmd+j, not yomux's cmd+shift+': while yomux runs it holds that key in every
--- app, so it never reaches Rex. Once yomux is stopped, this line can bind
--- cmd+shift+' instead.
-rex.bind("cmd+j", "next_attention")
+-- cmd+shift+' was yomux's key for this. A running yomux holds it in every
+-- app, so it never reaches Rex.
+rex.bind("cmd+shift+'", "next_attention")

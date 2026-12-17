@@ -87,7 +87,7 @@ rex skill setup
 '''
 
 [tasks."install:rex-settings"]
-description = "Apply Rex.app settings that init.lua can't hold (font and cursor, matching ghostty/config)"
+description = "Apply Rex.app settings that init.lua can't hold (font, cursor and theme, matching ghostty/config)"
 run = '''
 #!/bin/bash
 set -e
@@ -104,6 +104,8 @@ rex -C "$client" do client.setting.terminal.typography.font value="Moralerspace 
 rex -C "$client" do client.setting.terminal.typography.size value=18
 rex -C "$client" do client.setting.terminal.advanced_fonts.ligatures value=false
 rex -C "$client" do client.setting.terminal.cursor.blink value=off
+# The theme comes from Ghostty's bundle (cask "ghostty"); importing it again reuses the same theme.
+rex -C "$client" do client.theme.import path=/Applications/Ghostty.app/Contents/Resources/ghostty/themes/Atom
 '''
 
 [tasks."install:nvim"]

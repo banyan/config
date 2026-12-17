@@ -1,5 +1,27 @@
 -- Migrated from ~/.tmux.conf, ~/.config/ghostty/config and ~/.config/kitty/kitty.conf
 
+-- tmux kill-pane: Rex's pane.close is unavailable on a tab's last pane,
+-- so that case closes the tab instead.
+rex.action{
+  name = "kill_pane",
+  title = "Close Pane, or Tab on Its Last Pane",
+  run = function()
+    local view = assert(rex.session.view{})
+    local panes = 0
+    for _, window in ipairs(view.windows) do
+      if window.window_id == view.active_window_id then
+        for _, layer in ipairs(window.layers) do
+          panes = panes + #layer.blocks
+        end
+      end
+    end
+    if panes == 0 then
+      error("kill_pane: the active tab has no panes")
+    end
+    rex.client.queue(panes > 1 and "pane.close" or "client.tab.close")
+  end,
+}
+
 -- tmux (prefix ctrl+t)
 -- back to the pane focused before this one, in any tab or session
 -- (tmux: last-pane || last-window || new-window, and last-window)
@@ -30,7 +52,7 @@ rex.bind("ctrl+t>ctrl+c", "client.tab.new")
 rex.bind("ctrl+t>ctrl+n", "client.tab.next")
 rex.bind("ctrl+t>ctrl+p", "client.tab.previous")
 rex.bind("ctrl+t>shift+q", "pane.move_to_new_tab")
-rex.bind("ctrl+t>x", "pane.close")
+rex.bind("ctrl+t>x", "kill_pane")
 rex.bind("ctrl+t>c", "client.tab.new")
 rex.bind("ctrl+t>r", "client.config.reload")
 

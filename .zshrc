@@ -218,27 +218,40 @@ alias w="fzf-git-worktree"
 # the profile dir, and claude suffixes the Keychain service name with a hash of
 # CLAUDE_CONFIG_DIR, so logins stay isolated. Pick "new:" to scaffold a profile
 # for another account (first launch will ask for /login).
+# --account / --model / --effort skip their picker; with all three, c starts
+# without asking (page-dispatcher's "Review in Rex" calls it this way). Every
+# other argument goes to claude.
 c() {
   local pdir=$HOME/.claude-profiles choice name
   local -a items
-  # claude-quota (bin/claude-quota) emits one row per account with its
-  # remaining quota (5h/7d/fable). Fall back to email-only rows without it.
-  if (( $+commands[claude-quota] )) && items=(${(f)"$(claude-quota 2>/dev/null)"}) && (( $#items )); then
-  else
-    items=("default	$(_c_email "$HOME/.claude.json")")
-    for name in $pdir/*(N/:t); do
-      items+=("$name	$(_c_email "$pdir/$name/.claude.json")")
-    done
+  local -A opt
+  zparseopts -D -E -A opt -- -account: -model: -effort: || return
+  choice=${opt[--account]-}
+  # An unknown name would otherwise scaffold a new, logged-out profile.
+  if [[ -n $choice && $choice != default && ! -d $pdir/$choice ]]; then
+    print -u2 -- "c: no such account: $choice"
+    return 1
   fi
-  items+=("new:	create a profile for another account")
-  choice=$(printf '%s\n' "${items[@]}" | fzf --ansi --prompt='claude account> ' --height=~40% --reverse) || return
-  choice=${${choice%%$'\t'*}%% *}
-  local model effort
-  model=$(_llm_pick c claude model opus fable sonnet haiku) || return
+  if [[ -z $choice ]]; then
+    # claude-quota (bin/claude-quota) emits one row per account with its
+    # remaining quota (5h/7d/fable). Fall back to email-only rows without it.
+    if (( $+commands[claude-quota] )) && items=(${(f)"$(claude-quota 2>/dev/null)"}) && (( $#items )); then
+    else
+      items=("default	$(_c_email "$HOME/.claude.json")")
+      for name in $pdir/*(N/:t); do
+        items+=("$name	$(_c_email "$pdir/$name/.claude.json")")
+      done
+    fi
+    items+=("new:	create a profile for another account")
+    choice=$(printf '%s\n' "${items[@]}" | fzf --ansi --prompt='claude account> ' --height=~40% --reverse) || return
+    choice=${${choice%%$'\t'*}%% *}
+  fi
+  local model=${opt[--model]-} effort=${opt[--effort]-}
+  [[ -n $model ]] || model=$(_llm_pick c claude model opus fable sonnet haiku) || return
   # Effort is remembered per model: one level buys a different amount of
   # thinking on each model, so a shared "last effort" carries the wrong level
   # across a model switch.
-  effort=$(_llm_pick c claude effort-$model low medium high xhigh max) || return
+  [[ -n $effort ]] || effort=$(_llm_pick c claude effort-$model low medium high xhigh max) || return
   # From a Fable session, subagents with no model of their own run on Opus
   # instead of inheriting Fable. A model set on the agent or the call still wins.
   [[ $model == fable ]] && local -x CLAUDE_CODE_SUBAGENT_MODEL=opus

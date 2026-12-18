@@ -21,7 +21,8 @@
 // including the re-read guard against racing claude's own refresh). Fetches
 // run for all accounts in parallel with a 3s timeout and a 5-minute cache in
 // ~/.cache/claude-quota (so reopening the picker doesn't block). --fresh
-// bypasses the cache.
+// bypasses the cache. --json prints the same data for programs (page-dispatcher's
+// "Review in Rex" menu): [{name, email, limits: [{label, percent, resetsAt}] | null}].
 
 import { createHash } from "node:crypto";
 
@@ -325,6 +326,14 @@ function fmtLimits(limits: Limit[] | null): string {
 if (import.meta.main) {
   const list = accounts();
   const limits = await Promise.all(list.map(fetchLimits));
+  if (Deno.args.includes("--json")) {
+    console.log(JSON.stringify(list.map((a, i) => ({
+      name: a.name,
+      email: email(a),
+      limits: limits[i],
+    }))));
+    Deno.exit(0);
+  }
   const nameW = Math.max(...list.map((a) => a.name.length));
   const emails = list.map(email);
   const emailW = Math.max(...emails.map((e) => e.length));

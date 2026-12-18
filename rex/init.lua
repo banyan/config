@@ -1,6 +1,4 @@
--- Migrated from ~/.tmux.conf, ~/.config/ghostty/config and ~/.config/kitty/kitty.conf
-
--- tmux kill-pane: Rex's pane.close is unavailable on a tab's last pane,
+-- Rex's pane.close is unavailable on a tab's last pane,
 -- so that case closes the tab instead.
 rex.action{
   name = "kill_pane",
@@ -22,9 +20,9 @@ rex.action{
   end,
 }
 
--- tmux (prefix ctrl+t)
+-- prefix: ctrl+t
+
 -- back to the pane focused before this one, in any tab or session
--- (tmux: last-pane || last-window || new-window, and last-window)
 rex.bind("ctrl+t>ctrl+t", "client.navigate.back")
 rex.bind("ctrl+t>a", "client.navigate.back")
 
@@ -56,7 +54,7 @@ rex.bind("ctrl+t>x", "kill_pane")
 rex.bind("ctrl+t>c", "client.tab.new")
 rex.bind("ctrl+t>r", "client.config.reload")
 
--- tmux bind -r: repeat mode (ctrl+t ctrl+r enters, enter/escape leaves)
+-- repeat mode (ctrl+t ctrl+r enters, enter/escape leaves)
 rex.mode("repeat", { exclusive = true })
 rex.bind("ctrl+t>ctrl+r", "client.mode.enter", { name = "repeat" })
 rex.bind("repeat/enter", "client.mode.exit")
@@ -66,7 +64,7 @@ rex.bind("repeat/ctrl+j", "pane.resize", { amount = 7, direction = "down" })
 rex.bind("repeat/ctrl+k", "pane.resize", { amount = 7, direction = "up" })
 rex.bind("repeat/ctrl+l", "pane.resize", { amount = 9, direction = "right" })
 
--- tmux default keys, plus .tmux.conf binds the migration left out
+-- tabs
 rex.bind("ctrl+t>n", "client.tab.next")
 rex.bind("ctrl+t>p", "client.tab.previous")
 for index = 1, 9 do

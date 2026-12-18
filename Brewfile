@@ -2,7 +2,6 @@
 # Usage: brew bundle --file=~/Brewfile
 
 brew "git"                    # Version control
-brew "tmux"                   # Terminal multiplexer
 brew "gh"                     # GitHub CLI
 brew "tig"                    # Git TUI
 brew "git-delta"              # Syntax-highlighting git pager (delta)

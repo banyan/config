@@ -101,14 +101,3 @@ autocmd("TextYankPost", {
     vim.highlight.on_yank({ timeout = 200 })
   end,
 })
-
--- Screen title update (tmux/screen)
-if vim.env.TERM == "screen" then
-  autocmd("BufEnter", {
-    group = group,
-    pattern = "*",
-    callback = function()
-      vim.fn.system('echo -n "\027k%\027\\"')
-    end,
-  })
-end

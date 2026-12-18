@@ -11,7 +11,7 @@ mkdir -p ~/git
 git clone https://github.com/banyan/config ~/git/config
 cd ~/git/config
 
-# Run all setup tasks (dotfiles, nvim, ghostty, rex, deno, tools, bin)
+# Run all setup tasks (dotfiles, nvim, rex, deno, tools, bin)
 mise run setup
 ```
 
@@ -21,7 +21,6 @@ mise run setup
 |------|-------------|
 | `mise run install:dotfiles` | Symlink dotfiles into `$HOME` |
 | `mise run install:nvim` | Install neovim and symlink `~/.config/nvim` |
-| `mise run install:ghostty` | Symlink `~/.config/ghostty` |
 | `mise run install:rex` | Symlink `~/.config/rex/init.lua`, reload it and install Rex's agent skill |
 | `mise run install:rex-settings` | Apply Rex.app's font, cursor and theme settings (not part of `setup`: needs Rex.app open with Settings > General > Remote Control on, and `jq`) |
 | `mise run install:deno` | Install deno (still needed by `bin/aicommit`, `bin/claude-quota`) |

@@ -1,6 +1,6 @@
 [tasks.setup]
-description = "Run all setup tasks (dotfiles, nvim, ghostty, rex, deno, tools, bin)"
-depends = ["install:dotfiles", "install:nvim", "install:ghostty", "install:rex", "install:deno", "install:tools", "install:bin"]
+description = "Run all setup tasks (dotfiles, nvim, rex, deno, tools, bin)"
+depends = ["install:dotfiles", "install:nvim", "install:rex", "install:deno", "install:tools", "install:bin"]
 
 [tasks."install:dotfiles"]
 description = "Create symlinks for dotfiles to home directory"
@@ -8,7 +8,7 @@ run = '''
 #!/bin/bash
 set -e
 
-IGNORE_FILES=".git README.md mise.toml bin nvim ghostty rex"
+IGNORE_FILES=".git README.md mise.toml bin nvim rex"
 BASE_PATH="{{config_root}}"
 
 for file in "$BASE_PATH"/{.*,*}; do
@@ -49,16 +49,6 @@ fi
 [tasks."install:deno"]
 description = "Install deno via mise (bin/aicommit and bin/claude-quota still run on it)"
 run = "mise install deno"
-
-[tasks."install:ghostty"]
-description = "Create ~/.config/ghostty symlink"
-run = '''
-#!/bin/bash
-set -e
-mkdir -p "$HOME/.config"
-ln -sfn "{{config_root}}/ghostty" "$HOME/.config/ghostty"
-echo "Linked: ghostty -> $HOME/.config/ghostty"
-'''
 
 [tasks."install:rex"]
 description = "Symlink ~/.config/rex/init.lua and install Rex's agent skill"

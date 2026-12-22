@@ -164,6 +164,6 @@ rex.action{
     })
   end,
 }
--- cmd+shift+' was yomux's key for this. A running yomux holds it in every
--- app, so it never reaches Rex.
-rex.bind("cmd+shift+'", "next_attention")
+-- Rex only sees this key while it is the frontmost app. From other apps,
+-- Karabiner-Elements catches cmd+' and runs this action through the CLI.
+rex.bind("cmd+'", "next_attention")

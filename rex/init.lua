@@ -51,6 +51,7 @@ rex.bind("ctrl+t>ctrl+n", "client.tab.next")
 rex.bind("ctrl+t>ctrl+p", "client.tab.previous")
 rex.bind("ctrl+t>shift+q", "pane.move_to_new_tab")
 rex.bind("ctrl+t>x", "kill_pane")
+rex.bind("ctrl+t>shift+x", "session.undo_close")
 rex.bind("ctrl+t>c", "client.tab.new")
 rex.bind("ctrl+t>r", "client.config.reload")
 

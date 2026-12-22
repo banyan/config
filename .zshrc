@@ -151,14 +151,11 @@ case "$OSTYPE" in
 esac
 
 alias pp='popd'
-alias cat='bat'
-alias rg="rg --hidden"
-alias ag="rg --hidden"  # muscle memory shim; remove once habits are updated
 alias v="nvim"
 alias vi="nvim"
 
 # git
-alias dic='dc'
+alias dic='git diff --cached'
 alias ai='aicommit'
 alias -g s='git st'
 alias d='git diff'
@@ -513,13 +510,6 @@ function fx() {
 }
 
 # Misc
-
-# git diff --cached
-function dc() {
-    local opt
-    opt=$*
-    git diff --cached $opt
-}
 
 # Check 256 colors
 function pcolor() {

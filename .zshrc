@@ -450,9 +450,6 @@ rr() {
 # for Mac
 alias here="open ."
 
-alias python=/usr/bin/python3
-alias pip=/usr/bin/pip3
-
 # Keybindings
 bindkey -e       # emacs-style keybindings
 # Delete backward from the cursor position

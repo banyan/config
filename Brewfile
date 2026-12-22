@@ -5,7 +5,7 @@ brew "git"                    # Version control
 brew "gh"                     # GitHub CLI
 brew "tig"                    # Git TUI
 brew "git-delta"              # Syntax-highlighting git pager (delta)
-brew "difftastic"             # Structural diff (git dft)
+brew "difftastic"             # Structural diff (difft)
 brew "bat"                    # cat with syntax highlighting
 brew "fzf"                    # Fuzzy finder
 brew "zoxide"                 # Smarter cd (z)

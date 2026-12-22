@@ -48,29 +48,11 @@
     implicitIdentity   = false
     detachedHead       = false
 [alias]
-    ci                = commit -v
-    amend             = commit --amend -C HEAD
-    yo                = !git commit -m '.'
-    co                = checkout
-    st                = status -sb
-    d                 = diff
-    di                = diff
-    dic               = diff --cached
-    ls                = ls-files
-    b                 = branch --color --sort=-authordate
-    sh                = !git-sh
-    dm                = !git branch --merged | grep -v \\* | xargs -I % git branch -d %
-    dmr               = fetch -n --prune origin refs/heads/*:refs/remotes/origin/* refs/tags/*:refs/tags/origin/*
-    p                 = !git push origin `git rev-parse --abbrev-ref HEAD`
-    pl                = !git pull origin `git rev-parse --abbrev-ref HEAD`
-    f                 = fetch
-    default-branch    = "!sh -c \"git symbolic-ref refs/remotes/origin/HEAD | sed 's@^refs/remotes/origin/@@'\""
-    remove-all-branch = !git branch --list | grep -v \"^* $(git branch --show-current)$\" | xargs git branch -D
-    bc                = !git commit -m \"`git rev-parse --abbrev-ref HEAD | ruby -e \"print STDIN.read.strip.gsub('-', ' ').capitalize\"`\"
-    fpr               = "!f() { git fetch origin pull/$1/head:pr/$1; }; f"
-    sha               = !git log --pretty=format:'%h' -n 1
-    dft               = !GIT_EXTERNAL_DIFF=difft git diff
-    compare           = "!function git_is_ancestor() { if git merge-base --is-ancestor $1 $2; then echo \"$1 is ancestor of $2\" ; elif git merge-base --is-ancestor $2 $1 ; then echo \"$2 is ancestor of $1\" ; else echo \"No relation between $1 and $2\" ; fi } ; git_is_ancestor $1 $2"
+    st = status -sb
+    ls = ls-files
+    b  = branch --color --sort=-authordate
+    p  = !git push origin `git rev-parse --abbrev-ref HEAD`
+    pl = !git pull origin `git rev-parse --abbrev-ref HEAD`
 [url "https://github.com/rust-lang/crates.io-index"]
     insteadOf = https://github.com/rust-lang/crates.io-index
 [url "https://"]

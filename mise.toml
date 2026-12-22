@@ -8,18 +8,17 @@ run = '''
 #!/bin/bash
 set -e
 
-IGNORE_FILES=".git README.md mise.toml bin nvim rex"
+IGNORE_FILES="README.md mise.toml bin nvim rex"
 BASE_PATH="{{config_root}}"
 
-for file in "$BASE_PATH"/{.*,*}; do
-  filename=$(basename "$file")
-
+# Only what git tracks. The checkout also holds local directories such as
+# .claude/, and linking one of those lands inside the real $HOME/.claude.
+git -C "$BASE_PATH" ls-tree --name-only HEAD | while IFS= read -r filename; do
   # Skip ignored files
   [[ " $IGNORE_FILES " =~ " $filename " ]] && continue
-  [[ "$filename" == "." || "$filename" == ".." ]] && continue
 
   dest="$HOME/$filename"
-  ln -sfn "$file" "$dest"
+  ln -sfn "$BASE_PATH/$filename" "$dest"
   echo "Linked: $filename -> $dest"
 done
 '''

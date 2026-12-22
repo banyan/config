@@ -1,6 +1,7 @@
 # Brewfile - System tools managed by Homebrew
 # Usage: brew bundle --file=~/Brewfile
 
+brew "bash"                   # Shell for agent commands (macOS ships 3.2)
 brew "git"                    # Version control
 brew "gh"                     # GitHub CLI
 brew "tig"                    # Git TUI

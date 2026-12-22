@@ -31,3 +31,8 @@ mise run setup
 ## Notes
 
 - This repo is zsh-first (`.zshenv`, `.zshrc`).
+- Agents run their commands in bash, not zsh. `~/.claude/settings.json`
+  ([banyan/claude](https://github.com/banyan/claude)) points
+  `CLAUDE_CODE_SHELL` at Homebrew's bash (`brew "bash"` in the `Brewfile`), and
+  Claude Code loads `.bashrc` into every command, so that file stays empty.
+  Without Homebrew's bash Claude Code falls back to zsh.

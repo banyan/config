@@ -114,6 +114,10 @@ rex.action{
   name = "next_attention",
   title = "Go to Next Pane Needing Attention",
   run = function(ctx)
+    -- a CLI connection joins no session, and session calls fail until it does
+    if ctx.origin == "api" then
+      assert(rex.call("session.attach_all", { event_scope = "session" }))
+    end
     local target
     for _, session in ipairs(assert(rex.call("session.list")).sessions) do
       local listed = assert(rex.call("session.list_blocks", {

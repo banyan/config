@@ -150,50 +150,18 @@ case "$OSTYPE" in
     ;;
 esac
 
-alias -g P='| pbcopy'
-alias l='ls -la'
-alias wget='wget --no-check-certificate'
-alias diff='colordiff'
-alias less='less -R'
-alias sed='gsed'
-alias date='gdate'
-alias T='tilex'
 alias pp='popd'
-alias ocaml='rlwrap ocaml'
-alias t='yarn test'
-alias ttig='tig --follow'
-alias tl='translate'
-alias i='slack-inbox'
 alias cat='bat'
-alias chrome='open -a "Google Chrome.app"'
-alias tree='tree -N'
 alias rg="rg --hidden"
 alias ag="rg --hidden"  # muscle memory shim; remove once habits are updated
 alias v="nvim"
 alias vi="nvim"
-alias u="cd-gitroot"
-
-# terraform - use cargo-make to handle tfvars easily
-alias ti='mise run init'
-alias tp='mise run plan'
-alias ta='mise run apply'
-alias ts='mise run show'
-
-# mise
-alias mi='mise install'
-alias mu='mise upgrade'
 
 # git
-alias g="git"
 alias dic='dc'
-alias m="m"
-alias b='git branch'
 alias ai='aicommit'
-alias k='nvim -p `git modified_files`'
-alias C='code `git modified_files`'
 alias -g s='git st'
 alias d='git diff'
-alias A='fzf-git-add'
 alias a='git add -A'
 alias o='ghopen'
 alias p="git p"
@@ -202,10 +170,6 @@ alias co="gh contrib"
 alias pl="git pl"
 alias R="git reset"
 alias -g G='| rg --color=always'
-alias -g H='| head -n 10'
-alias gm="git modified_files"
-alias yo='git yo'
-alias ran="git ran -e '^s|^a|^dic|^git|^ran'"
 alias w="fzf-git-worktree"
 
 # LLMs
@@ -405,7 +369,6 @@ codex() {
     -c 'cli_auth_credentials_store="file"' \
     --model "$model" -c "model_reasoning_effort=$effort" "$@"
 }
-alias gemini="gemini --yolo"
 oc() {
   local choice model effort
   choice=$(_llm_pick oc opencode model deepseek-v4-pro-0813 kimi-k3) || return
@@ -488,7 +451,6 @@ rr() {
 }
 
 # for Mac
-alias there="fcd"
 alias here="open ."
 
 alias python=/usr/bin/python3
@@ -827,32 +789,9 @@ fzf-z-search() {
 zle -N fzf-z-search
 bindkey '^]' fzf-z-search
 
-fzf-git-add() {
-  local out n addfiles
-  while out=$(
-      git status --short |
-      awk '{if (substr($0,2,1) !~ / /) print $2}' |
-      fzf -m --exit-0 \
-          --expect=enter \
-          --preview="echo {} | xargs git diff --color" \
-          --preview-window=right:50% \
-          --header='Enter: add selected | Tab: toggle selection'); do
-
-    n=$[$(wc -l <<< "$out") - 1]
-    addfiles=(`echo $(tail "-$n" <<< "$out")`)
-
-    [[ -z "$addfiles" ]] && continue
-    git add "${addfiles[@]}"
-  done
-}
-
 zshaddhistory() {
     local line="${1%%$'\n'}"
     [[ ! "$line" =~ "^(cd|ls)($| )" ]]
-}
-
-cd-gitroot() {
-    cd ./$(git rev-parse --show-cdup)
 }
 
 if [[ -n "$SSH_CONNECTION" ]]; then

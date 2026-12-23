@@ -367,7 +367,8 @@ codex() {
     --model "$model" -c "model_reasoning_effort=$effort" "$@"
 }
 oc() {
-  local choice model effort
+  local choice model effort api_key
+  api_key=$(security find-generic-password -a "$USER" -s LOOP_OPENROUTER_API_KEY -w) || return
   choice=$(_llm_pick oc opencode model deepseek-v4.1-flash-1214 deepseek-v4-pro-0813 kimi-k3.1-pro) || return
   case $choice in
     deepseek-v4.1-flash-1214) model=openrouter/deepseek/deepseek-v4.1-flash-1214 ;;
@@ -379,7 +380,7 @@ oc() {
   # The v2 TUI has no --model flag, so override the config instead. --standalone
   # because the shared background service does not inherit this environment.
   OPENCODE_CONFIG_CONTENT="{\"model\":\"$model\",\"agents\":{\"architect\":{\"model\":\"$model\"}}}" \
-    command opencode --standalone --auto "$@"
+    OPENROUTER_API_KEY=$api_key command opencode --standalone --auto "$@"
 }
 # The regular OpenCode TUI has no --variant option. Store the selected effort
 # in the same state file its native model picker uses, preserving other state.

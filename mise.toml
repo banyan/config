@@ -76,7 +76,7 @@ rex skill setup
 '''
 
 [tasks."install:rex-settings"]
-description = "Apply Rex.app settings that init.lua can't hold (font, cursor and theme)"
+description = "Apply Rex.app settings that init.lua can't hold (font, cursor, theme and layout)"
 run = '''
 #!/bin/bash
 set -e
@@ -93,6 +93,13 @@ rex -C "$client" do client.setting.terminal.typography.font value="Moralerspace 
 rex -C "$client" do client.setting.terminal.typography.size value=18
 rex -C "$client" do client.setting.terminal.advanced_fonts.ligatures value=false
 rex -C "$client" do client.setting.terminal.cursor.blink value=off
+rex -C "$client" do client.setting.terminal.selection.copy_on_select value=true
+rex -C "$client" do client.setting.interface.toolbar.layout value=left
+rex -C "$client" do client.setting.interface.pane_padding.horizontal value=24
+rex -C "$client" do client.setting.interface.pane_padding.vertical value=20
+# Window transparency sits behind Developer > Experimental Features >
+# Advanced appearance and has no action, so it is still set by hand.
+rex -C "$client" do client.setting.developer.mode.enabled value=true
 # Importing it again reuses the same theme.
 rex -C "$client" do client.theme.import path="{{config_root}}/rex/themes/Atom"
 '''

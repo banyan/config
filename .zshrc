@@ -376,10 +376,14 @@ oc() {
   esac
   effort=$(_llm_pick oc opencode effort low high max) || return
   _oc_set_variant "$model" "$effort" || return
-  command opencode --auto --model "$model" "$@"
+  # The v2 TUI has no --model flag, so override the config instead. --standalone
+  # because the shared background service does not inherit this environment.
+  OPENCODE_CONFIG_CONTENT="{\"model\":\"$model\",\"agents\":{\"architect\":{\"model\":\"$model\"}}}" \
+    command opencode --standalone --auto "$@"
 }
 # The regular OpenCode TUI has no --variant option. Store the selected effort
 # in the same state file its native model picker uses, preserving other state.
+# That file also wins over a variant given in the config.
 _oc_set_variant() {
   local state_home=${XDG_STATE_HOME:-$HOME/.local/state}
   python3 - "$1" "$2" "$state_home/opencode/model.json" <<'PY'

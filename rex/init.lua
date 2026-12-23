@@ -1,3 +1,8 @@
+-- c (.zshrc) starts a Fable session with CLAUDE_CODE_SUBAGENT_MODEL=opus. A
+-- resumed Claude Code gets a new terminal's environment plus the variables
+-- its rule keeps, and without this one its subagents inherit Fable.
+rex.set("resume.trust.claude.env.CLAUDE_CODE_SUBAGENT_MODEL", "keep")
+
 -- Rex's pane.close is unavailable on a tab's last pane,
 -- so that case closes the tab instead.
 rex.action{

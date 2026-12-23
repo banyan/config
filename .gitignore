@@ -20,3 +20,6 @@ tags
 .vimperator/info/default/*
 
 **/.claude/settings.local.json
+
+karabiner/automatic_backups/
+karabiner/assets/

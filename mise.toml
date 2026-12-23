@@ -8,7 +8,7 @@ run = '''
 #!/bin/bash
 set -e
 
-IGNORE_FILES="README.md mise.toml bin nvim rex"
+IGNORE_FILES="README.md mise.toml bin karabiner nvim rex"
 BASE_PATH="{{config_root}}"
 
 # Only what git tracks. The checkout also holds local directories such as
@@ -95,6 +95,45 @@ rex -C "$client" do client.setting.terminal.advanced_fonts.ligatures value=false
 rex -C "$client" do client.setting.terminal.cursor.blink value=off
 # Importing it again reuses the same theme.
 rex -C "$client" do client.theme.import path="{{config_root}}/rex/themes/Atom"
+'''
+
+[tasks."install:karabiner"]
+description = "Symlink ~/.config/karabiner and restart Karabiner's user server"
+run = '''
+#!/bin/bash
+set -e
+
+src="{{config_root}}/karabiner"
+dest="$HOME/.config/karabiner"
+
+# Link the directory, not the file: Karabiner-Elements stops reloading
+# karabiner.json when the file itself is a symlink.
+if [[ -d "$dest" && ! -L "$dest" ]]; then
+  if ! cmp -s "$dest/karabiner.json" "$src/karabiner.json"; then
+    echo "$dest/karabiner.json differs from the repo's. Merge them by hand and run this again." >&2
+    exit 1
+  fi
+  # Karabiner's own backups and imported rule files stay local (.gitignore).
+  for entry in automatic_backups assets; do
+    if [[ -e "$dest/$entry" ]]; then
+      mv "$dest/$entry" "$src/$entry"
+    fi
+  done
+  rm "$dest/karabiner.json"
+  rmdir "$dest"
+fi
+mkdir -p "$HOME/.config"
+ln -sfn "$src" "$dest"
+echo "Linked: karabiner -> $dest"
+
+# Karabiner watches the old location until its user server restarts. The
+# service label carries a version suffix (-v3 in Karabiner-Elements 17).
+service=$(launchctl list | awk '$3 ~ /^org\.pqrs\.service\.agent\.Karabiner-Console-User-Server/ { print $3 }')
+if [[ $(wc -w <<<"$service") -ne 1 ]]; then
+  echo "Expected one Karabiner-Console-User-Server service, found: ${service:-none}" >&2
+  exit 1
+fi
+launchctl kickstart -k "gui/$(id -u)/$service"
 '''
 
 [tasks."install:nvim"]

@@ -324,13 +324,13 @@ pi() {
 
   choice=$(printf '%-12s%s\n' \
     codex 'GPT-5.6 Sol · ChatGPT subscription' \
-    deepseek 'DeepSeek V4 Flash 0731 · OpenRouter' |
+    deepseek 'DeepSeek V4.1 Flash 1214 · OpenRouter' |
     fzf --prompt='pi model> ' --height=~40% --reverse) || return
   choice=${choice%% *}
 
   case $choice in
     codex) command pi --model openai-codex/gpt-5.6-sol:medium "$@" ;;
-    deepseek) OPENROUTER_API_KEY=$PI_OPENROUTER_API_KEY command pi --model openrouter/deepseek/deepseek-v4-flash-0731:high "$@" ;;
+    deepseek) OPENROUTER_API_KEY=$PI_OPENROUTER_API_KEY command pi --model openrouter/deepseek/deepseek-v4.1-flash-1214:high "$@" ;;
   esac
 }
 

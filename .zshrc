@@ -368,10 +368,11 @@ codex() {
 }
 oc() {
   local choice model effort
-  choice=$(_llm_pick oc opencode model deepseek-v4-pro-0813 kimi-k3) || return
+  choice=$(_llm_pick oc opencode model deepseek-v4.1-flash-1214 deepseek-v4-pro-0813 kimi-k3.1-pro) || return
   case $choice in
+    deepseek-v4.1-flash-1214) model=openrouter/deepseek/deepseek-v4.1-flash-1214 ;;
     deepseek-v4-pro-0813) model=openrouter/deepseek/deepseek-v4-pro-0813 ;;
-    kimi-k3) model=openrouter/moonshotai/kimi-k3 ;;
+    kimi-k3.1-pro) model=openrouter/moonshotai/kimi-k3.1-pro ;;
   esac
   effort=$(_llm_pick oc opencode effort low high max) || return
   _oc_set_variant "$model" "$effort" || return

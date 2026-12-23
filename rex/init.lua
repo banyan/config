@@ -72,6 +72,41 @@ for index = 1, 9 do
   rex.bind("ctrl+t>" .. index, "client.tab.goto", { index = index })
 end
 rex.bind("ctrl+t>,", "client.tab.rename")
+
+-- Claude Code names a conversation once, early on, and the tab shows that
+-- name. This types /rename, which names it again from the whole history.
+-- A draft in the input survives: ctrl+s stashes it before the command and
+-- puts it back after. On an empty input ctrl+s would instead bring back an
+-- older stash and send it along, so an "x" goes in first and is deleted
+-- last. Claude Code keeps one stash, so an older one is lost.
+rex.action{
+  name = "agent_rename",
+  title = "Rename Claude Code Conversation from Its History",
+  run = function(ctx)
+    local terminal = "com.superlogical.terminal"
+    local status = assert(rex.block.call(terminal, "program_status", {
+      block_id = ctx.block_id,
+    }))
+    local state
+    for _, record in ipairs(status.records) do
+      if record.app == "claude-code" then
+        state = record.state
+      end
+    end
+    if state == nil then
+      error("agent_rename: the focused pane is not running Claude Code", 0)
+    end
+    -- a dialog has the keyboard then, and Enter would answer it
+    if state == "blocked" then
+      error("agent_rename: Claude Code is waiting for an answer", 0)
+    end
+    assert(rex.block.call(terminal, "write", {
+      block_id = ctx.block_id,
+      data = "x\19/rename\r\19\127",
+    }))
+  end,
+}
+rex.bind("ctrl+t>shift+,", "agent_rename")
 rex.bind("ctrl+t>shift+7", "client.tab.close")
 
 rex.bind("ctrl+t>z", "pane.zoom")

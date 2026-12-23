@@ -78,8 +78,20 @@ rex.bind("ctrl+t>z", "pane.zoom")
 rex.bind("ctrl+t>o", "pane.focus_next")
 rex.bind("ctrl+t>shift+1", "pane.move_to_new_tab")
 
--- Rex has no last-session action; open the session picker instead
-rex.bind("ctrl+t>shift+l", "session.switch")
+-- back to the session focused before this one, like tmux's prefix L
+rex.action{
+  name = "last_session",
+  title = "Go to Last Session",
+  run = function(ctx)
+    local result = assert(rex.call("focus_history.reverse", {
+      not_session_id = assert(ctx.session_id, "last_session: no current session"),
+    }))
+    if result.reversed then
+      rex.client.queue("session.select", { session_id = result.session_id })
+    end
+  end,
+}
+rex.bind("ctrl+t>shift+l", "last_session")
 rex.bind("ctrl+t>w", "session.switch")
 rex.bind("ctrl+t>shift+4", "session.rename")
 

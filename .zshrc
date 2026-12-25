@@ -362,6 +362,12 @@ codex() {
 }
 oc() {
   local choice model effort api_key
+  local -a mode=(mini)
+  # Only the full-screen UI supports --auto.
+  if [[ $1 == --auto ]]; then
+    mode=(--auto)
+    shift
+  fi
   api_key=$(security find-generic-password -a "$USER" -s LOOP_OPENROUTER_API_KEY -w) || return
   choice=$(_llm_pick oc opencode model deepseek-v4.1-flash-1214 deepseek-v4-pro-0813 kimi-k3.1-pro) || return
   case $choice in
@@ -374,7 +380,7 @@ oc() {
   # The v2 TUI has no --model flag, so override the config instead. --standalone
   # because the shared background service does not inherit this environment.
   OPENCODE_CONFIG_CONTENT="{\"model\":\"$model\",\"agents\":{\"architect\":{\"model\":\"$model\"}}}" \
-    OPENROUTER_API_KEY=$api_key command opencode --standalone --auto "$@"
+    OPENROUTER_API_KEY=$api_key command opencode "${mode[@]}" --standalone "$@"
 }
 # The regular OpenCode TUI has no --variant option. Store the selected effort
 # in the same state file its native model picker uses, preserving other state.

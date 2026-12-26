@@ -5,6 +5,9 @@ deno = "2.9.8"
 neovim = "latest"
 fzf = "latest"
 pnpm = "10.33.4"
+# Node 25+ ships without corepack; this brings back yarn at each repo's packageManager pin.
+# Keep it below pnpm so the pinned pnpm above wins the pnpm/pnpx bins both provide.
+"npm:corepack" = "latest"
 uv = "0.13.4"
 "aqua:cli/cli" = "2.92.0"
 
